@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mockpit — mock REST APIs in seconds</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛩️</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- Landing -->
+  <section id="landing" class="landing hidden">
+    <div class="land-inner">
+      <div class="brand big">🛩 Mock<span>pit</span></div>
+      <h1>Mock REST APIs in seconds.</h1>
+      <p class="lead">Build the frontend before the backend exists. Mockpit gives you a live HTTP API with templated fake data, full CRUD collections, simulated latency and failures, and a request inspector. You can export the result as OpenAPI.</p>
+      <div class="land-actions">
+        <input id="new-name" placeholder="Workspace name, e.g. Shop API" maxlength="60" />
+        <button class="btn primary" id="create">Create workspace →</button>
+        <label class="btn" for="import-file">⬆ Import</label>
+      </div>
+      <div class="recent" id="recent"></div>
+      <div class="feat">
+        <div><b>🧩 Templates</b>Use <code>{{name}}</code>, <code>{{uuid}}</code>, <code>{{#repeat 10}}</code>, <code>{{params.id}}</code> and more.</div>
+        <div><b>🗂 CRUD resources</b>Each resource gets <code>GET/POST/PUT/PATCH/DELETE</code> with filtering, search, sorting and paging.</div>
+        <div><b>🐢 Chaos</b>Add delay and random 5xx errors to test spinners and retry logic.</div>
+        <div><b>📡 Live inspector</b>See every request arrive in real time over SSE.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Studio -->
+  <section id="studio" class="hidden">
+    <header class="top">
+      <a class="brand" href="/">🛩 Mock<span>pit</span></a>
+      <input id="ws-name" class="ws-name" maxlength="60" />
+      <div class="base"><span class="muted">Base URL</span><code id="base-url"></code><button class="icon" id="copy-base" title="Copy">⧉</button></div>
+      <div class="spacer"></div>
+      <span class="pill" id="ro-pill" title="You opened a shared link without the edit key">👁 read-only</span>
+      <a class="btn" id="openapi" target="_blank">OpenAPI</a>
+      <a class="btn" id="export">⬇ Export</a>
+      <button class="btn" id="share">🔗 Share</button>
+    </header>
+    <main class="cols">
+      <aside class="panel side">
+        <div class="side-h"><b>Endpoints</b><button class="btn tiny edit-only" id="add-ep">+ New</button></div>
+        <div id="ep-list"></div>
+        <div class="side-h" style="margin-top:18px"><b>Resources</b><button class="btn tiny edit-only" id="add-res">+ New</button></div>
+        <div id="res-list"></div>
+        <p class="muted small" style="margin-top:16px">Resources give you instant CRUD at <code>/name</code> and <code>/name/:id</code>. Custom endpoints take priority over them.</p>
+        <button class="btn danger tiny edit-only" id="del-ws" style="margin-top:18px">Delete workspace</button>
+      </aside>
+
+      <section class="panel editor" id="editor"><div class="empty">Select an endpoint or resource</div></section>
+
+      <section class="panel right">
+        <div class="tabs"><button class="on" data-tab="try">▶ Try it</button><button data-tab="log">📡 Live log <span class="badge" id="log-count">0</span></button></div>
+        <div id="tab-try">
+          <div class="row"><select id="try-method"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select><input id="try-path" class="mono" value="/users" /><button class="btn primary" id="try-send">Send</button></div>
+          <textarea id="try-body" class="mono" rows="3" placeholder='Request JSON body (optional) e.g. {"username":"aziz"}'></textarea>
+          <div id="try-meta" class="meta"></div>
+          <pre id="try-out" class="code out"></pre>
+          <details><summary class="muted small">Use it from your app</summary><pre class="code small" id="snippet"></pre></details>
+        </div>
+        <div id="tab-log" class="hidden">
+          <div class="row" style="justify-content:space-between"><span class="muted small">Last 200 requests, live</span><button class="btn tiny edit-only" id="clear-log">Clear</button></div>
+          <div id="log"></div>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <input type="file" id="import-file" accept=".json,application/json" hidden />
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "mockpit-api-studio",
+  "version": "1.0.0",
+  "description": "Design, run and share mock REST APIs in seconds: templated responses, CRUD resources, latency & failure simulation, live request inspector and OpenAPI export (Node.js/Express + vanilla JS)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js", "test": "node --test test/*.test.js" },
+  "keywords": ["mock", "api", "rest", "openapi", "testing", "express", "developer-tools"],
+  "author": "Raximjon Raximov",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "dependencies": { "express": "^4.19.2" }
+}
